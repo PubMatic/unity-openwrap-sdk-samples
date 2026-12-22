@@ -1,7 +1,7 @@
 ﻿#if UNITY_IOS
 /*
 * PubMatic Inc. ("PubMatic") CONFIDENTIAL
-* Unpublished Copyright (c) 2006-2022 PubMatic, All Rights Reserved.
+* Unpublished Copyright (c) 2006-2025 PubMatic, All Rights Reserved.
 *
 * NOTICE:  All information contained herein is, and remains the property of PubMatic. The intellectual and technical concepts contained
 * herein are proprietary to PubMatic and may be covered by U.S. and Foreign Patents, patents in process, and are protected by trade secret or copyright law.
@@ -64,7 +64,10 @@ namespace OpenWrapSDK.iOS
         internal static extern int POBUGetAdPosition(IntPtr impression);
 
         [DllImport("__Internal")]
-        internal static extern string POBUGetAdUnitId(IntPtr request);
+        internal static extern string POBUGetAdUnitId(IntPtr impression);
+
+        [DllImport("__Internal")]
+        internal static extern void POBUSetGpid(IntPtr impression, string gpid);
         #endregion
 
         /// <summary>
@@ -130,6 +133,7 @@ namespace OpenWrapSDK.iOS
         /// Returns the zone id required for reporting purpose.
         /// </summary>
         /// <returns>zone id</returns>
+        [Obsolete("This method is deprecated in v4.8.0 and will be removed in future releases.")]
         public string GetZoneId()
         {
             return POBUGetZoneId(impressionPtr);
@@ -139,9 +143,19 @@ namespace OpenWrapSDK.iOS
         /// Setter for Zone Id on POBImpression object
         /// </summary>
         /// <param name="zoneId">Instance of string</param>
+        [Obsolete("This method is deprecated in v4.8.0 and will be removed in future releases.")]
         public void SetZoneId(string zoneId)
         {
             POBUSetZoneId(impressionPtr, zoneId);
+        }
+
+        /// <summary>
+        /// Setter for GPID on POBImpression object
+        /// </summary>
+        /// <param name="gpid">Instance of string</param>
+        public void SetGpid(string gpid)
+        {
+            POBUSetGpid(impressionPtr, gpid);
         }
     }
 }

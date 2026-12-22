@@ -1,7 +1,7 @@
 ﻿#if UNITY_ANDROID
 /*
 * PubMatic Inc. ("PubMatic") CONFIDENTIAL
-* Unpublished Copyright (c) 2006-2022 PubMatic, All Rights Reserved.
+* Unpublished Copyright (c) 2006-2025 PubMatic, All Rights Reserved.
 *
 * NOTICE:  All information contained herein is, and remains the property of PubMatic. The intellectual and technical concepts contained
 * herein are proprietary to PubMatic and may be covered by U.S. and Foreign Patents, patents in process, and are protected by trade secret or copyright law.
@@ -16,6 +16,7 @@
 * TO REPRODUCE, DISCLOSE OR DISTRIBUTE ITS CONTENTS, OR TO MANUFACTURE, USE, OR SELL ANYTHING THAT IT  MAY DESCRIBE, IN WHOLE OR IN PART.
 */
 
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -64,6 +65,7 @@ namespace OpenWrapSDK.Android
         /// Getter for zone id on POBImpression object
         /// </summary>
         /// <returns>zone id as string</returns>
+        [Obsolete("This method is deprecated in v4.8.0 and will be removed in future releases.")]
         public string GetZoneId()
         {
             return ImpressionObject.Call<string>("getPMZoneId");
@@ -112,9 +114,19 @@ namespace OpenWrapSDK.Android
         }
 
         /// <summary>
+        /// Setter for GPID on POBImpression object
+        /// </summary>
+        /// <param name="gpid">gpid string</param>
+        public void SetGpid(string gpid)
+        {
+            ImpressionObject.Call("setGpid", gpid);
+        }
+
+        /// <summary>
         /// Setter for Zone Id on POBImpression object
         /// </summary>
         /// <param name="zoneId">Instance of string</param>
+        [Obsolete("This method is deprecated in v4.8.0 and will be removed in future releases.")]
         public void SetZoneId(string zoneId)
         {
             ImpressionObject.Call("setPMZoneId", zoneId);

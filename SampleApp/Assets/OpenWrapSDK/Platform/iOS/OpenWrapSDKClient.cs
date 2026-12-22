@@ -1,7 +1,7 @@
 ﻿#if UNITY_IOS
 /*
 * PubMatic Inc. ("PubMatic") CONFIDENTIAL
-* Unpublished Copyright (c) 2006-2022 PubMatic, All Rights Reserved.
+* Unpublished Copyright (c) 2006-2025 PubMatic, All Rights Reserved.
 *
 * NOTICE:  All information contained herein is, and remains the property of PubMatic. The intellectual and technical concepts contained
 * herein are proprietary to PubMatic and may be covered by U.S. and Foreign Patents, patents in process, and are protected by trade secret or copyright law.
@@ -193,6 +193,7 @@ namespace OpenWrapSDK.iOS
             POBUSetDSAComplianceStatus((int)dsaComplianceStatus);
         }
 
+        [Obsolete("This method is deprecated in v4.8.0 and will be removed in future releases.")]
         public static void SetSSLEnabled(bool enable)
         {
             POBUSetSSLEnabled(enable);

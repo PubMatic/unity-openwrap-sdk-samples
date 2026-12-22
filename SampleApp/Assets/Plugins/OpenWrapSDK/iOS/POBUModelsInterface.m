@@ -1,6 +1,6 @@
 /*
 * PubMatic Inc. ("PubMatic") CONFIDENTIAL
-* Unpublished Copyright (c) 2006-2022 PubMatic, All Rights Reserved.
+* Unpublished Copyright (c) 2006-2025 PubMatic, All Rights Reserved.
 *
 * NOTICE:  All information contained herein is, and remains the property of PubMatic. The intellectual and technical concepts contained
 * herein are proprietary to PubMatic and may be covered by U.S. and Foreign Patents, patents in process, and are protected by trade secret or copyright law.
@@ -286,6 +286,11 @@ BOOL POBUIsReturnAllBidStatus(POBUTypeAdRequestRef request) {
 void POBUSetZoneId(POBUTypeAdImpressionRef impression, const char * zoneId){
     POBImpression *internalImpression = (__bridge POBImpression *)impression;
     internalImpression.pmZoneId = [POBUUtil POBUNSStringFromCharsArray:zoneId];
+}
+
+void POBUSetGpid(POBUTypeAdImpressionRef impression, const char * gpid){
+    POBImpression *internalImpression = (__bridge POBImpression *)impression;
+    internalImpression.gpid = [POBUUtil POBUNSStringFromCharsArray:gpid];
 }
 
 const char* POBUGetZoneId(POBUTypeAdImpressionRef impression){

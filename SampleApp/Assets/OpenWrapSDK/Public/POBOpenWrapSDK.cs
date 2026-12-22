@@ -1,7 +1,7 @@
 ﻿#if UNITY_IOS || UNITY_ANDROID
 /*
 * PubMatic Inc. ("PubMatic") CONFIDENTIAL
-* Unpublished Copyright (c) 2006-2022 PubMatic, All Rights Reserved.
+* Unpublished Copyright (c) 2006-2025 PubMatic, All Rights Reserved.
 *
 * NOTICE:  All information contained herein is, and remains the property of PubMatic. The intellectual and technical concepts contained
 * herein are proprietary to PubMatic and may be covered by U.S. and Foreign Patents, patents in process, and are protected by trade secret or copyright law.
@@ -16,6 +16,7 @@
 * TO REPRODUCE, DISCLOSE OR DISTRIBUTE ITS CONTENTS, OR TO MANUFACTURE, USE, OR SELL ANYTHING THAT IT  MAY DESCRIBE, IN WHOLE OR IN PART.
 */
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenWrapSDK.Common;
@@ -31,7 +32,7 @@ namespace OpenWrapSDK
         private static List<POBExternalUserId> externalUserIds = new List<POBExternalUserId>();
 
         // OpenWrap SDK plugin version. Please make sure to update it with every release.
-        private static readonly string OpenWrapSDKPluginVersion = "4.0.0";
+        private static readonly string OpenWrapSDKPluginVersion = "4.12.0";
 
         private static readonly string Tag = "POBOpenWrapSDK";
 
@@ -93,7 +94,8 @@ namespace OpenWrapSDK
         /// <param name="sdkConfig">The configuration settings for the OpenWrap SDK, including publisher ID and profile IDs.</param>
         /// <param name="listener">An implementation of the OpenWrapSDKInitializer.Listener interface, which will be
         /// notified upon the success or failure of the SDK initialization.</param>
-        public static void Initialize(OpenWrapSDKConfig sdkConfig, POBOpenWrapSDKInitListener listener) {
+        public static void Initialize(OpenWrapSDKConfig sdkConfig, POBOpenWrapSDKInitListener listener)
+        {
             IPOBOpenWrapSDKInitListenerClient listenerClient = listener.GetClient();
 #if UNITY_IOS
             iOS.OpenWrapSDKClient.Initialize(sdkConfig, listenerClient);
@@ -168,6 +170,7 @@ namespace OpenWrapSDK
         /// Enable/disable secure ad calls. <br/> By default, OpenWrap SDK initiates secure ad calls from an application to the ad server and delivers only secure ads. You can allow non secure ads by passing false to this method.
         /// </summary>
         /// <param name="enable">bool value</param>
+        [Obsolete("This method is deprecated in v4.8.0 and will be removed in future releases.")]
         public static void SetSSLEnabled(bool enable)
         {
 #if UNITY_IOS
@@ -231,7 +234,7 @@ namespace OpenWrapSDK
             return iOS.OpenWrapSDKClient.GetApplicationInfo();
 #else
             return Android.OpenWrapSDKClient.GetApplicationInfo();
-#endif   
+#endif
         }
 
         /// <summary>
@@ -245,7 +248,7 @@ namespace OpenWrapSDK
             iOS.OpenWrapSDKClient.SetUserInfo(userInfo);
 #else
             Android.OpenWrapSDKClient.SetUserInfo(userInfo);
-#endif    
+#endif
         }
 
         /**
@@ -263,7 +266,7 @@ namespace OpenWrapSDK
             return iOS.OpenWrapSDKClient.GetUserInfo();
 #else
             return Android.OpenWrapSDKClient.GetUserInfo();
-#endif   
+#endif
         }
 
 
@@ -277,22 +280,23 @@ namespace OpenWrapSDK
             {
                 // check if user id with same partner id and source available
                 bool isPartnerIdAvailable = externalUserIds.Any(extUserId => extUserId.Id.Equals(userId.Id) && extUserId.Source.Equals(userId.Source));
-             
+
                 if (!isPartnerIdAvailable)
-                {     
+                {
                     externalUserIds.Add(userId);
 #if UNITY_IOS
                     iOS.OpenWrapSDKClient.AddExternalUserId(userId);
 #else
                     Android.OpenWrapSDKClient.AddExternalUserId(userId);
-#endif  
+#endif
                 }
                 else
                 {
                     POBLog.Warning(Tag, POBLogStrings.AddExternalUserIdPartnerIdLog);
                 }
             }
-            else {
+            else
+            {
                 POBLog.Warning(Tag, POBLogStrings.AddExternalUserIdUserIdLog);
             }
         }
@@ -303,7 +307,7 @@ namespace OpenWrapSDK
         /// <returns>List of id's</returns>
         public static List<POBExternalUserId> GetAllExternalUserIds()
         {
-            return externalUserIds; 
+            return externalUserIds;
         }
 
         /// <summary>
@@ -319,11 +323,11 @@ namespace OpenWrapSDK
                 }
                 externalUserIds.Clear();
 
-                #if UNITY_IOS
+#if UNITY_IOS
                      iOS.OpenWrapSDKClient.RemoveAllExternalUserIds();
-                #else
-                     Android.OpenWrapSDKClient.RemoveAllExternalUserIds();
-                #endif
+#else
+                Android.OpenWrapSDKClient.RemoveAllExternalUserIds();
+#endif
 
             }
         }
